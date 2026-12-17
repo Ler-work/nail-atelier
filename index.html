@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f0e9"><title>Nail Atelier｜美甲工作室</title>
+<style>
+:root{--bg:#f8f3ee;--paper:#fffdfa;--ink:#57483f;--muted:#9b887c;--line:#eadfd6;--accent:#a77d69;--pink:#ead5cc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif}
+header{padding:18px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);background:#fbf7f2;position:sticky;top:0;z-index:5}
+.brand{font-family:Georgia,serif;font-size:25px;letter-spacing:1px}.sub{font-size:10px;letter-spacing:2px;color:var(--muted)}.pill{border:1px solid var(--line);border-radius:99px;padding:7px 12px;font-size:12px;color:var(--muted)}
+main{max-width:1200px;margin:auto;padding:22px 22px 100px}.layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(320px,.8fr);gap:22px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 8px 30px #71543a0a}
+h2{font-size:17px;margin:0 0 14px;font-weight:600}h3{font-size:14px;margin:18px 0 10px}.muted{color:var(--muted);font-size:12px}
+.preview{background:linear-gradient(145deg,#f4e8df,#ead8cd);border-radius:18px;min-height:430px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.hand{width:min(85%,480px);filter:drop-shadow(0 18px 18px #8b625233)}.preview-note{position:absolute;bottom:12px;left:0;right:0;text-align:center;color:#947b6c;font-size:11px}
+.controls{display:grid;gap:12px}.tabs{display:flex;gap:7px;flex-wrap:wrap}.tab,.chip,.nav button{border:1px solid var(--line);background:#fffdfa;color:var(--ink);border-radius:99px;padding:9px 13px;font-size:13px;cursor:pointer}.tab.active,.chip.active,.nav button.active{background:#a77d69;color:white;border-color:#a77d69}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.swatch{border:1px solid var(--line);border-radius:12px;padding:7px;background:white;cursor:pointer;text-align:center;font-size:11px;color:var(--muted)}.dot{height:38px;border-radius:9px;margin-bottom:5px;border:1px solid #0000000d}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.field{padding:12px;border:1px solid var(--line);border-radius:13px;background:#fffdfa;width:100%;color:var(--ink)}
+button{font:inherit}.primary{background:var(--accent);color:white;border:0;border-radius:13px;padding:12px 16px;cursor:pointer}.secondary{background:#f5ece6;border:1px solid var(--line);color:var(--ink);border-radius:13px;padding:11px 14px;cursor:pointer}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fffdfaf2;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;gap:8px;padding:10px;z-index:8}.nav button{min-width:76px;border:0;background:transparent}.nav button.active{background:#f0e4dc;color:#795c4b}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.look{border:1px solid var(--line);border-radius:14px;padding:10px;background:#fff;cursor:pointer}.look .sample{height:75px;border-radius:10px;margin-bottom:8px}.look b{font-size:12px}.look small{display:block;color:var(--muted);margin-top:3px}
+.listitem{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:13px;margin:8px 0}.thumb{width:42px;height:42px;border-radius:10px;flex:none}
+input[type=file]{max-width:100%}
+@media(max-width:760px){header{padding:14px 16px}.layout{grid-template-columns:1fr}main{padding:14px 12px 95px}.preview{min-height:350px}.panel{padding:14px}.bottom{gap:0}.nav button{min-width:0;flex:1;padding:9px 4px;font-size:12px}.cards{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">Nail Atelier</div><div class="sub">YOUR MONTHLY NAIL STUDIO</div></div><span class="pill">免費公開體驗版</span></header>
+<main>
+<div class="layout">
+<section class="panel">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h2>你的美甲預覽</h2><span class="muted" id="status">即時搭配</span></div>
+<div class="preview"><svg class="hand" viewBox="0 0 420 440" role="img" aria-label="美甲手部示意圖">
+<defs><linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5d6c3"/><stop offset="1" stop-color="#c99179"/></linearGradient><linearGradient id="gloss" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".9"/><stop offset=".45" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#65433b" stop-opacity=".25"/></linearGradient></defs>
+<path d="M115 255 Q99 227 78 190 L35 132 Q19 111 34 99 Q48 88 63 107 L116 165 L99 65 Q96 40 115 37 Q135 34 139 59 L157 157 L163 45 Q166 19 186 21 Q207 23 204 49 L199 159 L227 69 Q235 45 253 53 Q271 61 263 85 L229 183 Q278 150 305 167 Q325 181 306 201 L269 239 Q269 321 221 361 Q173 400 128 363 Q94 333 115 255Z" fill="url(#skin)" stroke="#bd8b76" stroke-width="2"/>
+<g id="nails"></g>
+</svg><div class="preview-note">手部示意預覽｜款式會隨選項更新，非 AI 實拍生成</div></div>
+<div style="margin-top:14px"><h3>手形快速切換</h3><div class="tabs" id="hands"></div></div>
+</section>
+<section class="panel">
+<div id="view"></div>
+</section>
+</div>
+</main>
+<nav class="bottom nav" id="nav"></nav>
+<script>
+const colors=[["奶茶裸棕","#b99b82"],["玫瑰奶凍","#ce9298"],["灰霧藍","#8499ad"],["可可巧克力","#57352f"],["奶油白","#eee3d4"],["香檳金","#c5a36b"],["莓果紅","#923d50"],["灰紫","#a49aaa"],["透感粉","#e7b9b4"],["橄欖灰","#85816c"],["磚紅棕","#a65f50"],["霧面黑","#403a39"]];
+let state={tab:"自訂",sub:"膠色",color:"#b99b82",second:"#eee3d4",shape:"杏仁形",finish:"玻璃亮面",hand:"自然",skin:"自然膚色",mode:"全部同色",decor:"無",favorite:false,month:[],done:[],reference:""};
+const $=s=>document.querySelector(s);
+function save(){try{localStorage.setItem("nailAtelier",JSON.stringify(state))}catch(e){}}
+function load(){try{let x=JSON.parse(localStorage.getItem("nailAtelier"));if(x)state={...state,...x}}catch(e){}}
+function nails(){let g=$("#nails");g.innerHTML="";let xs=[53,119,174,228,285],ys=[93,31,16,49,160],rots=[-38,-8,0,15,42];xs.forEach((x,i)=>{let y=ys[i],w=34,h=43;let ns="http://www.w3.org/2000/svg";let group=document.createElementNS(ns,"g");group.setAttribute("transform",`rotate(${rots[i]} ${x+w/2} ${y+h/2})`);let r=document.createElementNS(ns,"rect");r.setAttribute("x",x);r.setAttribute("y",y);r.setAttribute("width",w);r.setAttribute("height",h);r.setAttribute("rx",state.shape==="方圓形"?5:state.shape==="圓形"?15:state.shape==="尖形"?4:16);r.setAttribute("fill",state.mode==="漸層第二色"&&i>2?state.second:state.color);r.setAttribute("stroke","#76564c");r.setAttribute("stroke-width","1.5");group.append(r);let shine=document.createElementNS(ns,"rect");shine.setAttribute("x",x+4);shine.setAttribute("y",y+4);shine.setAttribute("width",7);shine.setAttribute("height",h-9);shine.setAttribute("rx",5);shine.setAttribute("fill","url(#gloss)");if(state.finish==="霧面")shine.setAttribute("opacity",".12");group.append(shine);if(state.decor==="金色細線"){let p=document.createElementNS(ns,"path");p.setAttribute("d",`M${x+8} ${y+8} L${x+26} ${y+35}`);p.setAttribute("stroke","#e8c78b");p.setAttribute("stroke-width","2");p.setAttribute("fill","none");group.append(p)}if(state.decor==="珍珠"){let c=document.createElementNS(ns,"circle");c.setAttribute("cx",x+17);c.setAttribute("cy",y+21);c.setAttribute("r","5");c.setAttribute("fill","#fff8ee");c.setAttribute("stroke","#c9b6a3");group.append(c)}g.append(group)})}
+function render(){nails();$("#status").textContent="已更新預覽";$("#hands").innerHTML=["纖長","自然","圓潤","骨感"].map(x=>`<button class="chip ${state.hand===x?"active":""}" data-hand="${x}">${x}</button>`).join("");$("#hands").querySelectorAll("button").forEach(b=>b.onclick=()=>{state.hand=b.dataset.hand;save();render()});$("#nav").innerHTML=["推薦","參考圖","每月","自訂","收藏"].map(x=>`<button class="${state.tab===x?"active":""}" data-tab="${x}">${x}</button>`).join("");$("#nav").querySelectorAll("button").forEach(b=>b.onclick=()=>{state.tab=b.dataset.tab;render()});let v=$("#view");
+if(state.tab==="自訂"){v.innerHTML=`<h2>自由搭配</h2><div class="tabs">${["甲型","膠色","漸層","配飾"].map(x=>`<button class="tab ${state.sub===x?"active":""}" data-sub="${x}">${x}</button>`).join("")}</div><div id="subview"></div>`;v.querySelectorAll("[data-sub]").forEach(b=>b.onclick=()=>{state.sub=b.dataset.sub;render()});let s=$("#subview");
+if(state.sub==="膠色"||state.sub==="漸層"){s.innerHTML=`<h3>${state.sub==="膠色"?"選擇主色":"漸層第二色"}</h3><div class="swatches">${colors.map(([n,c])=>`<button class="swatch" data-color="${c}"><div class="dot" style="background:${c}"></div>${n}</button>`).join("")}</div><h3>顏色模式</h3><div class="tabs">${["全部同色","無名指跳色","逐指選色","漸層第二色"].map(x=>`<button class="chip ${state.mode===x?"active":""}" data-mode="${x}">${x}</button>`).join("")}</div>`;s.querySelectorAll("[data-color]").forEach(b=>b.onclick=()=>{if(state.sub==="漸層")state.second=b.dataset.color;else state.color=b.dataset.color;save();render()});s.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{state.mode=b.dataset.mode;save();render()})}
+else if(state.sub==="甲型"){s.innerHTML=`<h3>選擇甲型</h3><div class="tabs">${["杏仁形","方圓形","圓形","橢圓形","尖形"].map(x=>`<button class="chip ${state.shape===x?"active":""}" data-shape="${x}">${x}</button>`).join("")}</div>`;s.querySelectorAll("[data-shape]").forEach(b=>b.onclick=()=>{state.shape=b.dataset.shape;save();render()})}
+else{s.innerHTML=`<h3>選擇配飾</h3><div class="tabs">${["無","金色細線","珍珠"].map(x=>`<button class="chip ${state.decor===x?"active":""}" data-decor="${x}">${x}</button>`).join("")}</div>`;s.querySelectorAll("[data-decor]").forEach(b=>b.onclick=()=>{state.decor=b.dataset.decor;save();render()})}
+s.innerHTML+=`<h3>甲面質感</h3><div class="tabs"><button class="chip ${state.finish==="玻璃亮面"?"active":""}" data-finish="玻璃亮面">玻璃亮面</button><button class="chip ${state.finish==="霧面"?"active":""}" data-finish="霧面">霧面</button></div><h3>膚色</h3><div class="tabs">${["白皙膚色","自然膚色","健康膚色"].map(x=>`<button class="chip ${state.skin===x?"active":""}" data-skin="${x}">${x}</button>`).join("")}</div><h3>儲存目前款式</h3><button class="primary" id="saveLook">♡ 收藏目前款式</button>`;s.querySelectorAll("[data-finish]").forEach(b=>b.onclick=()=>{state.finish=b.dataset.finish;save();render()});s.querySelectorAll("[data-skin]").forEach(b=>b.onclick=()=>{state.skin=b.dataset.skin;save();render()});$("#saveLook").onclick=()=>{state.favorite=true;save();alert("已加入收藏！");render()};}
+else if(state.tab==="推薦"){v.innerHTML=`<h2>本月靈感推薦</h2><p class="muted">選一款作為起點，之後仍可逐項微調。</p><div class="cards">${[["奶茶灰棕貓眼","#a18a79","香檳金鏡面線條"],["深巧克力焦糖","#57352f","琥珀暈染"],["灰藍銀色貓眼","#8499ad","銀色細閃"]].map((x,i)=>`<button class="look" data-look="${i}"><div class="sample" style="background:linear-gradient(135deg,${x[1]},#f5e4d3)"></div><b>${x[0]}</b><small>${x[2]}</small></button>`).join("")}</div><h3>顯白色系小指南</h3><p class="muted">暖調可試奶茶、焦糖、玫瑰棕；冷調可試灰藍、灰紫。實際效果仍會受光線影響。</p>`;v.querySelectorAll("[data-look]").forEach(b=>b.onclick=()=>{let i=+b.dataset.look;state.color=["#a18a79","#57352f","#8499ad"][i];state.decor=["金色細線","珍珠","無"][i];state.tab="自訂";save();render()})}
+else if(state.tab==="參考圖"){v.innerHTML=`<h2>參考圖片</h2><p class="muted">上傳你喜歡的美甲照片，先在此預覽。自動解析圖片並套用設計的 AI 功能尚未串接。</p><input class="field" type="file" id="refFile" accept="image/*"><div id="refPreview" style="margin-top:12px"></div>`;$("#refFile").onchange=e=>{let f=e.target.files[0];if(!f)return;let url=URL.createObjectURL(f);$("#refPreview").innerHTML=`<img src="${url}" style="width:100%;border-radius:14px;max-height:300px;object-fit:contain;background:#f5ece6">`}}
+else if(state.tab==="每月"){v.innerHTML=`<h2>每月美甲計畫</h2><p class="muted">把想做的款式先存下來，完成後可以標記。</p><button class="primary" id="addMonth">＋ 將目前款式加入計畫</button><div id="monthList"></div>`;$("#addMonth").onclick=()=>{state.month.push({color:state.color,shape:state.shape,finish:state.finish,done:false});save();render()};$("#monthList").innerHTML=state.month.map((x,i)=>`<div class="listitem"><div class="thumb" style="background:${x.color}"></div><div style="flex:1"><b>${x.shape}</b><div class="muted">${x.finish}</div><label class="muted"><input type="checkbox" data-done="${i}" ${x.done?"checked":""}> 已完成</label></div><button class="secondary" data-del="${i}">刪除</button></div>`).join("");$("#monthList").querySelectorAll("[data-done]").forEach(b=>b.onchange=()=>{state.month[+b.dataset.done].done=b.checked;save()});$("#monthList").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{state.month.splice(+b.dataset.del,1);save();render()})}
+else{v.innerHTML=`<h2>我的收藏</h2>${state.favorite?`<div class="listitem"><div class="thumb" style="background:${state.color}"></div><div style="flex:1"><b>我的美甲款式</b><div class="muted">${state.shape}・${state.finish}</div></div><button class="secondary" id="unfav">取消</button></div>`:`<p class="muted">目前還沒有收藏款式。到「自訂」頁面收藏喜歡的搭配吧。</p>`}`;if($("#unfav"))$("#unfav").onclick=()=>{state.favorite=false;save();render()}}
+}
+load();render();
+</script>
+</body></html>
